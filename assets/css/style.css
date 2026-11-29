@@ -1185,6 +1185,15 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
 .langs li + li { border-top: 1px solid var(--line); }
 .langs li .mono { text-align: right; }
 
+/* AI card: reuses the .langs card, two columns (skill | what I use it for) */
+.ai-skills li { grid-template-columns: minmax(0, 1fr) auto; }
+.ai-skills li .mono { font-size: 0.78rem; }
+.ai-spark { color: var(--accent); }
+@media (max-width: 640px) {
+  .langs.ai-skills li { grid-template-columns: 1fr; gap: 0.15rem; }
+  .langs.ai-skills li .mono { text-align: left; }
+}
+
 /* 5-dot meter. style="--v: 4" → four filled dots.
    Base layer = 5 faint dots; ::before = accent dots clipped to --v. */
 .meter {

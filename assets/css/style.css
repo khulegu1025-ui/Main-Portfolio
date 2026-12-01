@@ -1216,10 +1216,12 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
 /* =====================================================================
    10. WORK
    ===================================================================== */
+/* Projects are full-width rows: media + info side by side.
+   .project--reverse mirrors a row (info left, media right) for rhythm. */
 .projects {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.25rem, 2.5vw, 2.25rem);
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(4rem, 8vw, 7rem);
 }
 
 .project {
@@ -1229,11 +1231,12 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
   gap: 1.5rem;
 }
 .project--featured {
-  grid-column: 1 / -1;
   grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 4vw, 4rem);
 }
+.project--reverse { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.project--reverse .project-media { order: 2; }
 
 .project-media {
   position: relative;
@@ -1354,33 +1357,6 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
 .project:hover .il-q:not(.is-done) { fill: var(--accent); stroke: var(--accent); }
 .il-btn { fill: var(--accent); }
 .il-btn-text { fill: var(--accent-ink); font-size: 11px; font-weight: 500; letter-spacing: 0.12em; }
-
-/* Seat map */
-.il-screen { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; }
-.il-rowlabel { fill: var(--fg-muted); font-size: 10px; }
-.seat { fill: transparent; stroke: var(--line-strong); stroke-width: 1.2; }
-.seat--taken { fill: var(--fg-faint); stroke: transparent; }
-.seat--picked { fill: var(--accent); stroke: var(--accent); }
-.project:hover [data-seats] .seat:not(.seat--taken):not(.seat--picked) {
-  animation: seat-scan 1.3s var(--ease-in-out) both;
-  animation-delay: calc(var(--i, 0) * 28ms);
-}
-@keyframes seat-scan { 40% { fill: var(--accent-soft); stroke: var(--accent); } }
-
-/* Schema diagram */
-.il-tbl { fill: var(--bg); stroke: var(--line-strong); }
-.il-tbl-head { fill: var(--bg-elev-2); }
-.il-tbl-head--accent { fill: var(--accent); }
-.il-th { fill: var(--fg); font-size: 11px; font-weight: 500; letter-spacing: 0.1em; }
-.il-th--accent { fill: var(--accent-ink); }
-.il-td { fill: var(--fg-muted); font-size: 12px; }
-.il-key { fill: var(--accent); font-size: 10px; font-weight: 500; }
-.il-idx { fill: var(--gold); font-size: 10px; font-weight: 500; }
-.il-rel { fill: none; stroke: var(--fg-muted); stroke-width: 1.5; stroke-dasharray: 5 4; }
-.il-fork { fill: none; stroke: var(--fg-muted); stroke-width: 1.5; }
-.project:hover .il-rel { stroke: var(--accent); animation: march 0.9s linear infinite; }
-.project:hover .il-fork { stroke: var(--accent); }
-@keyframes march { to { stroke-dashoffset: -18; } }
 
 /* Terminal */
 .il-code { fill: var(--fg); font-size: 13px; }
@@ -1581,8 +1557,6 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
    15. RESPONSIVE
    ===================================================================== */
 @media (max-width: 1100px) {
-  .projects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .project--open { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 4vw, 4rem); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
   .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .layer { grid-template-columns: 1fr; gap: 1rem; }
@@ -1609,8 +1583,8 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
   .stack { grid-template-columns: 1fr; }
   .stack-visual { position: relative; top: 0; max-width: 20rem; margin-inline: auto; }
 
-  .project--featured,
-  .project--open { grid-template-columns: 1fr; }
+  .project--featured { grid-template-columns: 1fr; }
+  .project--reverse .project-media { order: 0; }
   .credentials-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
@@ -1628,7 +1602,6 @@ html:not(.js) .portrait img { filter: grayscale(0.15) contrast(1.02); transform:
   .hero-foot { grid-template-columns: 1fr auto; }
   .hero-foot > span:first-child { display: none; }
 
-  .projects { grid-template-columns: 1fr; }
   .stats { grid-template-columns: 1fr 1fr; gap: 2rem 1.25rem; }
   .stat-label { font-size: 0.85rem; }
   .facts { grid-template-columns: 1fr; }

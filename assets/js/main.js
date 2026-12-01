@@ -26,8 +26,7 @@
      14. Local clock (Taichung)
      15. Copy email + toast
      16. Credential lightbox
-     17. Seat map (project illustration)
-     18. Skills stack (plate highlight)
+     17. Skills stack (plate highlight)
      Boot
    ===================================================================== */
 (() => {
@@ -706,52 +705,7 @@
 
 
   /* =====================================================================
-     17. SEAT MAP — builds the cinema seats for project 02's illustration
-     ===================================================================== */
-  function initSeatMap() {
-    const group = $('[data-seats]');
-    if (!group) return;
-    const NS = 'http://www.w3.org/2000/svg';
-    const ROWS = 7, COLS = 14, W = 22, H = 18, GAP = 8, AISLE = 14;
-    const totalW = COLS * W + (COLS - 1) * GAP + AISLE * 2;
-    const startX = (640 - totalW) / 2;
-    const startY = 128;
-    const picked = new Set(['4-6', '4-7']);
-
-    let seed = 7;
-    const rnd = () => ((seed = (seed * 9301 + 49297) % 233280) / 233280);
-
-    for (let r = 0; r < ROWS; r++) {
-      const label = document.createElementNS(NS, 'text');
-      label.setAttribute('class', 'il-rowlabel');
-      label.setAttribute('x', startX - 18);
-      label.setAttribute('y', startY + r * (H + GAP) + H - 5);
-      label.textContent = String.fromCharCode(65 + r);
-      group.append(label);
-
-      for (let c = 0; c < COLS; c++) {
-        const x = startX + c * (W + GAP) + (c >= 3 ? AISLE : 0) + (c >= 11 ? AISLE : 0);
-        const y = startY + r * (H + GAP);
-        const seat = document.createElementNS(NS, 'rect');
-        const key = `${r}-${c}`;
-        let cls = 'seat';
-        if (picked.has(key)) cls += ' seat--picked';
-        else if (rnd() < 0.34) cls += ' seat--taken';
-        seat.setAttribute('class', cls);
-        seat.setAttribute('x', x);
-        seat.setAttribute('y', y);
-        seat.setAttribute('width', W);
-        seat.setAttribute('height', H);
-        seat.setAttribute('rx', 5);
-        seat.style.setProperty('--i', r + c);
-        group.append(seat);
-      }
-    }
-  }
-
-
-  /* =====================================================================
-     18. SKILLS STACK — hovering/focusing a layer lifts its plate.
+     17. SKILLS STACK — hovering/focusing a layer lifts its plate.
      When idle and visible, it slowly cycles through the layers.
      ===================================================================== */
   function initStack() {
@@ -801,7 +755,6 @@
     initClock();
     initCopy();
     initLightbox();
-    initSeatMap();
     initStack();
 
     $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
